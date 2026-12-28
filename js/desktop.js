@@ -35,7 +35,7 @@ const WIN = {
   ordner: ['Wichtig NEU (2)', 520, 320, li([['ordner', 'Wichtig NEU (2) final', 'gestern'], ['txt', 'Passwörter', 'leer'], ['pdf', 'Rechnung Gardinen', '2014'], ['txt', 'Ausreden für Isolde', '96 Seiten']])],
   muell: ['Papierkorb', 520, 320, li([['txt', 'Gute Vorsätze', 'Januar'], ['pdf', 'Kinderbücher, die Beejay auswendig kann', '47 Stück'], ['txt', 'Diätplan', 'nach 2 Tagen gelöscht'], ['lok', 'Früh schlafen gehen', 'nie geöffnet']])]
 };
-const NOTE = [['hof', 'Isolde', 'Du wolltest doch nur kurz hoch?'], ['hof', 'Familie', 'Oma Petra: Schlafen die Kleinen schön?'], ['web', 'Babyphone', 'Bewegung im Kinderzimmer erkannt.'], ['web', 'Update verfügbar', 'Neustart in 14 Stunden. Oder mitten im Match.'], ['hof', 'Dr Queue', 'Jörn, komm online, du Lauch xddddd'], ['pdf', 'Erinnerung', 'Steuererklärung 2019 ist seit 6 Jahren fällig.']];
+const NOTE = [['hof', 'Isolde', 'Du wolltest doch nur kurz hoch?'], ['hof', 'Familie', 'Oma Petra: Schlafen die Kleinen schön?'], ['web', 'Babyphone', 'Bewegung im Kinderzimmer erkannt.'], ['web', 'Update verfügbar', 'Neustart in 14 Stunden. Oder mitten im Match.'], ['hof', 'Dr Queue', 'Beejay, komm online, du Lauch xddddd'], ['pdf', 'Erinnerung', 'Steuererklärung 2019 ist seit 6 Jahren fällig.']];
 
 // Zwei Fenster kann man wirklich bedienen
 const VER = ['SV Beejay 98', 'FC Matschhose', 'Traktor Kuhdorf', 'Roggo Rangers', 'Lauch 04', 'Eintracht Brei', 'Dynamo Windel', 'Borussia Schnuller'], pk = a => a[random() * a.length | 0];
