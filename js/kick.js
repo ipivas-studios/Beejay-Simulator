@@ -2,7 +2,7 @@
 export const L = 30, W = 19, GW = 2.9, GH = 2.35, DT = 1 / 60;
 const { abs, hypot, min, max, random, sign, atan2, cos, sin } = Math, cl = (v, a, b) => v < a ? a : v > b ? b : v;
 const HOME = [[-28.6, 0], [-16, -7], [-16, 7], [-4, 0], [8, -8], [9, 7]];
-export const NAMES = [['Ziege', 'Opa Heinz', 'Plenum-Petra', 'Isolde', 'Lauchgesicht', 'Beejay'], ['Kevin', 'Grätschen-Günni', 'Wackelpudding', 'Flanken-Frank', 'Pupskanone', 'Dr Queue']];
+export const NAMES = [['Ziege', 'Opa Heinz', 'Oma Petra', 'Isolde', 'Lauchgesicht', 'Beejay'], ['Kevin', 'Grätschen-Günni', 'Wackelpudding', 'Flanken-Frank', 'Pupskanone', 'Dr Queue']];
 export const LV = { muede: { sp: .88, tk: .7, err: 1.7, gk: .9, th: .5 }, normal: { sp: .96, tk: 1.3, err: 1, gk: 1.08, th: .3 }, mate: { sp: 1.03, tk: 2.1, err: .5, gk: 1.2, th: .18 } };
 
 export function createSim(on = () => { }) {

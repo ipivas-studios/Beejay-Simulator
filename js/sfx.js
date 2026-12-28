@@ -1,4 +1,4 @@
-// Alle Geräusche, Stimmen und Musik werden live erzeugt, es gibt keine Audiodateien.
+// Geräusche und Musik werden live erzeugt, die Stimmen sind Aufnahmen aus stimmen-1.js und stimmen-2.js.
 let ac, out, fx, mus, vox, amb, noise, eng, eng2, engG, bst, bstG, crowdG, tap;
 export let muted = false, musicOn = true;
 const VOL = 1.15;
@@ -54,7 +54,13 @@ export const play = {
   boom() { tone(120, 1.4, 'sine', .8, 22); hiss(2500, 1.5, .5, .4, 90, 0, 'lowpass'); chord([392, 494, 587, 784], .9, 'sawtooth', .05, .15); hiss(600, 2.4, .25, .5, 500, .2); },
   demo() { tone(200, .5, 'sawtooth', .3, 30); hiss(1800, .7, .5, .5, 100); },
   chat(w) { const f = w === 'Beejay' ? 880 : w === 'Dr Queue' ? 620 : 740; tone(f, .06, 'sine', .2); tone(f * 1.33, .09, 'sine', .2, f * 1.33, .07); }, click() { hiss(3000, .02, .2, 2); tone(1200, .03, 'square', .03); },
+  alarm() { for (let i = 0; i < 4; i++) { tone(980, .13, 'square', .09, 980, i * .3); tone(740, .13, 'square', .09, 740, i * .3 + .15); } tone(90, .5, 'sine', .6, 40); },
+  fire() { for (let i = 0; i < 5; i++) hiss(900 + Math.random() * 1800, .06, .2, .8, 300, i * .09 + Math.random() * .05); tone(3100, .16, 'square', .05, 3100, .1); tone(3100, .16, 'square', .05, 3100, .34); },
+  lego() { hiss(3000, .05, .3, 2, 1200); tone(900, .25, 'square', .12, 300); },
+  vac() { if (!ac) return; const t = ac.currentTime, s = loop(), f = filt('bandpass', 700, .8), g = ac.createGain(), o = ac.createOscillator(), og = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.55, t + .5); g.gain.setValueAtTime(.55, t + 3.2); g.gain.linearRampToValueAtTime(0, t + 4); o.type = 'sawtooth'; o.frequency.setValueAtTime(60, t); o.frequency.linearRampToValueAtTime(215, t + .7); o.frequency.setValueAtTime(215, t + 3.2); o.frequency.linearRampToValueAtTime(50, t + 4); og.gain.value = .16; s.connect(f).connect(g); o.connect(og).connect(g); g.connect(fx); o.start(); s.stop(t + 4.1); o.stop(t + 4.1); },
+  beep() { tone(1000, .38, 'sine', .16); },
   key() { hiss(2200 + Math.random() * 1200, .025, .1, 2); }, step() { hiss(240, .07, .22, .8, 120); }, squeak() { tone(700, .18, 'triangle', .05, 1100); },
+  knock1() { tone(320, .07, 'square', .16, 120); hiss(2400, .05, .35, 1, 700); },
   knock() { for (const w of [0, .16, .32]) { tone(140, .09, 'sine', .55, 70, w); hiss(400, .05, .2, 1, 200, w); } },
   // Isoldes Rufen: "Bee-jay!" als Melodie
   call(loud = 1) { const v = .08 * loud; tone(420, .22, 'sawtooth', v, 520); tone(660, .45, 'sawtooth', v, 430, .24); },
@@ -68,12 +74,12 @@ export const play = {
   boot() { chord([262, 392, 523, 659], .8, 'sine', .1); hiss(200, 1.2, .1, 1, 500); }, end() { chord([392, 523, 659, 784, 1047], 1.2, 'triangle', .12); }
 };
 
-export const music = on => { musicOn = on; if (ac) mus.gain.setTargetAtTime(on ? .8 : 0, ac.currentTime, .05); };
+export const music = on => { musicOn = on; if (ac) mus.gain.setTargetAtTime(on ? .8 * duck : 0, ac.currentTime, .05); };
 
 // ---------- Stimmen: Gebrabbel aus Vokalformanten, jede Figur klingt anders ----------
 const WHO = { Isolde: [235, 1.12, 1], Beejay: [118, .95, .95], 'Kind': [370, 1.35, 1.1], Nachbar: [128, .9, 1.25], Roggo: [150, 1, .7], 'Dr Queue': [185, 1.05, .7] }, VOW = { a: [800, 1250], e: [500, 1900], i: [310, 2250], o: [480, 850], u: [330, 750], ä: [650, 1750], ö: [450, 1500], ü: [310, 1700] };
-export function say(who, text, vol = 1, maxS = 16) {
-  if (!ac || !text) return; const [f0, fk, v0] = WHO[who] || WHO.Beejay, loud = /[A-ZÄÖÜ]{4}/.test(text) || who === 'Nachbar', syl = (text.toLowerCase().match(/[^aeiouäöü]*[aeiouäöü]+/g) || []).slice(0, maxS), t0 = ac.currentTime + .03, d = loud ? .125 : .115, q = /\?/.test(text); let t = t0;
+function babble(who, text, vol = 1, maxS = 16) {
+  if (!ac || !text || !WHO[who]) return; const [f0, fk, v0] = WHO[who] || WHO.Beejay, loud = /[A-ZÄÖÜ]{4}/.test(text) || who === 'Nachbar', syl = (text.toLowerCase().match(/[^aeiouäöü]*[aeiouäöü]+/g) || []).slice(0, maxS), t0 = ac.currentTime + .03, d = loud ? .125 : .115, q = /\?/.test(text); let t = t0;
   syl.forEach((s, i) => {
     const vw = s.match(/[aeiouäöü]/)[0], [a, b] = VOW[vw], c = s.replace(/[aeiouäöü ]/g, ''), k = i / Math.max(1, syl.length - 1), f = f0 * (loud ? 1.25 : 1) * (1.12 - k * .22 + Math.sin(i * 2.3) * .08 + (q && k > .75 ? .28 : 0));
     if (/[sztfcx]/.test(c)) hiss(5200, .05, .09 * vol * v0, 1.2, 4200, t - ac.currentTime, 'bandpass', vox); else if (/[pkbdg]/.test(c)) hiss(1300, .025, .16 * vol * v0, 1, 500, t - ac.currentTime, 'bandpass', vox);
@@ -81,6 +87,24 @@ export function say(who, text, vol = 1, maxS = 16) {
     for (const [fr, am, Q] of [[a * fk, 1, 6], [b * fk, .55, 9], [2900 * fk, .16, 8]]) { const p = filt('bandpass', fr, Q), pg = ac.createGain(); pg.gain.value = am; o.connect(p).connect(pg).connect(g); }
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.85 * vol * v0 * (loud ? 1.25 : 1), t + .018); g.gain.setTargetAtTime(0, t + d * .62, .025); g.connect(vox); o.start(t); o.stop(t + d + .14); t += / /.test(s) ? d * 1.18 : d;
   });
+}
+// ---------- Echte Aufnahmen ----------
+const VO = {}, buf = {}, RANK = { Isolde: 3, Beejay: 3, Kind: 2, Nachbar: 2, 'Erzähler': 2, Roggo: 1, 'Dr Queue': 1 }, PAN = { Isolde: .3, Nachbar: -.6, Kind: .15 }; let live = [], duck = 1;
+export const voices = () => Promise.all(['./stimmen-1.js', './stimmen-2.js'].map(f => import(f).then(m => Object.assign(VO, m.default)).catch(() => { })));
+const keyOf = (w, t) => w + '|' + t.replace(/( hahaha xd| x[dD]+)+$/, '').replace(/[.]$/, '');
+const off = (v, f = .06) => { v.dead = 1; if (v.g) { v.g.gain.setTargetAtTime(0, ac.currentTime, f / 2); try { v.s.stop(ac.currentTime + f * 3); } catch { } } };
+export const hush = () => { live.forEach(v => off(v)); live = []; setDuck(); };
+const setDuck = () => { duck = live.length ? .42 : 1; if (ac) mus.gain.setTargetAtTime(musicOn ? .8 * duck : 0, ac.currentTime, .12); };
+export const talking = () => ac ? live.some(v => v.end > ac.currentTime) : false;
+// Spricht einen Satz und gibt zurück, wie lange es noch dauert. Wer wichtiger ist, fällt den anderen ins Wort.
+export function say(who, text, vol = 1, plain) {
+  if (!ac || !text) return 0; const k = keyOf(who, text), c = VO[k]; if (!c) { if (!plain) babble(who, text, vol); return 0; }
+  const now = ac.currentTime, r = RANK[who] || 1; live = live.filter(v => v.end > now && !v.dead); if (r === 1 && live.length) return 0;
+  live = live.filter(v => { if (v.who === who || v.r < r) { off(v); return false; } return true; }); const at = Math.max(now, ...live.map(v => v.end)); if (at - now > 3) return 0;
+  const v = { who, r, end: at + c[0] }; live.push(v); setDuck(); setTimeout(() => { live = live.filter(x => x !== v); setDuck(); }, (v.end - now) * 1000 + 60);
+  const go = b => { if (v.dead) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = vol * 1.25; let n = s.connect(g); if (PAN[who] && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = PAN[who]; n = g.connect(p); } n.connect(vox); s.start(Math.max(ac.currentTime, at)); v.s = s; v.g = g; };
+  if (buf[k]) go(buf[k]); else { const b = atob(c[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); ac.decodeAudioData(u.buffer, b => go(buf[k] = b), () => { }); }
+  return v.end - now;
 }
 export const laugh = (who, n = 3) => { if (!ac) return; const f = (WHO[who] || WHO.Roggo)[0] * 1.5; for (let i = 0; i < n; i++) { tone(f * (1.15 - i * .06), .08, 'sawtooth', .06, f * .8, i * .11, vox); hiss(1500, .05, .06, 1, 900, i * .11, 'bandpass', vox); } };
 
@@ -108,7 +132,7 @@ function sched() {
   if (now > evT) { evT = now + (EV[place]?.() || .5); }
 }
 const R = Math.random, EV = {
-  yard() { const r = R(); if (r < .45) { for (let i = 0; i < 5; i++) tone(4300, .028, 'sine', .035, 4400, i * .055, amb); return .35 + R() * .3; } if (r < .8) { hiss(2600 + R() * 2500, .025, .22, 1.5, 900, 0, 'bandpass', amb); return .06 + R() * .25; } if (r < .92) { for (const w of [0, .1, .2]) tone(560, .06, 'sawtooth', .035, 470, w, amb); return .6; } if (r < .96) { for (let i = 0; i < 6; i++) tone(320 + (i % 2) * 40, .07, 'sawtooth', .04, 300, i * .065, amb); return 1; } say(R() < .5 ? 'Roggo' : 'Isolde', 'ja aber die Bohrmaschine', .1); return 1.6; },
+  yard() { const r = R(); if (r < .45) { for (let i = 0; i < 5; i++) tone(4300, .028, 'sine', .035, 4400, i * .055, amb); return .35 + R() * .3; } if (r < .8) { hiss(2600 + R() * 2500, .025, .22, 1.5, 900, 0, 'bandpass', amb); return .06 + R() * .25; } if (r < .92) { for (const w of [0, .1, .2]) tone(560, .06, 'sawtooth', .035, 470, w, amb); return .6; } if (r < .96) { for (let i = 0; i < 6; i++) tone(320 + (i % 2) * 40, .07, 'sawtooth', .04, 300, i * .065, amb); return 1; } babble(R() < .5 ? 'Roggo' : 'Isolde', 'ja aber die Bohrmaschine', .1); return 1.6; },
   room() { if (R() < .3) hiss(500, .05, .05, 2, 260, 0, 'bandpass', amb); if (R() < .12) for (const w of [0, .1, .2]) tone(560, .06, 'sawtooth', .02, 470, w, amb); return .8 + R() * 1.4; },
   car() { if (R() < .3) for (let i = 0; i < 4; i++) hiss(1500, .05, .1, .8, 1200, i * .28 + (i === 3 ? -.14 : 0), 'bandpass', amb); return 1.6 + R() * 1.6; },
   foot() { const r = R(); if (r < .5) for (const w of [0, .3, .6, .75, .9]) hiss(1500, .06, .15, .8, 1200, w, 'bandpass', amb); else if (r < .8) [[392, 0], [392, .3], [523, .6], [440, 1], [392, 1.3]].forEach(([f, w]) => { for (const k of [1, 1.01, .5]) tone(f * k, .27, 'sawtooth', .018, f * k * .98, w, amb); }); else { tone(233, .8, 'sawtooth', .04, 228, 0, amb); tone(235, .8, 'square', .02, 230, 0, amb); } return 2 + R() * 1.6; },

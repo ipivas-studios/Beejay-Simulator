@@ -1,16 +1,17 @@
 # Beejay Simulator
 
-Ein 3D-Browserspiel über Beejay, der auf einem Kommunen-Bauernhof abends nur kurz zocken will. Der Hof hat andere Pläne.
+Ein 3D-Browserspiel über Beejay, einen müden Vater auf einem Bauernhof, der nachts nur eine Runde zocken will. Seine Familie hat andere Pläne.
 
 **Jetzt spielen:** https://ipivas-studios.github.io/Beejay-Simulator/
 
-## Drei Spiele auf Beejays PC
+## Auf Beejays PC
 
 - **Raketenbolzen:** Autofußball gegen Roggo
 - **Fofel 27:** Fußball gegen Dr Queue, mit der Ziege im Tor
-- **Fließband:** Fabrik bauen mit Roggo und Dr Queue
+- **Focototo:** Fabrik bauen mit Roggo und Dr Queue, mit Aufträgen vom ersten Bohrer bis zum Triebwerk
+- Dazu Fußballmanager 1998 (nach 500 Saisons) und Lokführer Simulator 2026
 
-Mitten im Spiel ruft Isolde zum Kinderdienst: 34 schnelle Mini-Spiele, während die anderen einfach weiterspielen.
+Alle rund 20 Sekunden wird Beejay vom PC gerissen: durchs Haus rennen, E drücken, ein schnelles Minispiel schaffen, zurück an den PC. Währenddessen spielen die anderen weiter.
 
 ## Selbst starten
 
@@ -23,10 +24,14 @@ Danach http://localhost:8000 öffnen. Es gibt keinen Bauschritt. three.js und di
 ## Aufbau
 
 - `index.html`: Seite, Menüs und Anzeigen
-- `js/main.js`: Spielablauf, Eingabe und Sprüche
-- `js/room.js`: Hof, Zockzimmer und Filmszenen
+- `js/main.js`: Ablauf und Steuerung
+- `js/desktop.js`: Beejays PC-Oberfläche
+- `js/haus.js`: das Haus und die Notfälle, `js/duty.js`: die Minispiele
+- `js/room.js`: Hof, Zockzimmer und Figuren
 - `js/match.js`, `js/phys.js`, `js/ai.js`: Raketenbolzen
 - `js/fofel.js`, `js/kick.js`: Fofel 27
-- `js/fliess.js`, `js/factory.js`: Fließband
-- `js/duty.js`: Kinderdienst
-- `js/sfx.js`: Geräusche, Stimmen und Musik, alles live erzeugt
+- `js/fliess.js`, `js/factory.js`: Focototo
+- `js/texte.js`: alle gesprochenen Sätze, `js/stimmen-1.js` und `js/stimmen-2.js`: die Aufnahmen dazu
+- `js/sfx.js`: Geräusche, Musik und Stimmen
+
+Die Stimmen sind KI-Stimmen, erzeugt mit Supertonic 3 (Supertone Inc., OpenRAIL-M).
