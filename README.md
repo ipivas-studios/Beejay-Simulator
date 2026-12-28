@@ -9,7 +9,10 @@ Ein 3D-Browserspiel über Beejay, einen müden Vater auf einem Bauernhof, der na
 - **Raketenbolzen:** Autofußball gegen Roggo
 - **Fofel 27:** Fußball gegen Dr Queue, mit der Ziege im Tor
 - **Focototo:** Fabrik bauen mit Roggo und Dr Queue, mit Aufträgen vom ersten Bohrer bis zum Triebwerk
-- Dazu Fußballmanager 1998 (nach 500 Saisons) und Lokführer Simulator 2026
+- **Ackermeister:** Wettmähen gegen Roggo auf demselben Feld
+- **Staustadt:** Ampeln schalten und Kreisel bauen, gegen Dr Queues Nachbarstadt
+- **Lokführer Simulator 2026:** Fahrgäste einsammeln, genau halten, Kühe weghupen
+- **Fußballmanager 1998:** Saison 2498, 14 Spieltage in fünf Minuten
 
 Alle rund 20 Sekunden wird Beejay vom PC gerissen: durchs Haus rennen, E drücken, ein schnelles Minispiel schaffen, zurück an den PC. Währenddessen spielen die anderen weiter.
 
@@ -31,6 +34,7 @@ Danach http://localhost:8000 öffnen. Es gibt keinen Bauschritt. three.js und di
 - `js/match.js`, `js/phys.js`, `js/ai.js`: Raketenbolzen
 - `js/fofel.js`, `js/kick.js`: Fofel 27
 - `js/fliess.js`, `js/factory.js`: Focototo
+- `js/acker.js`, `js/stadt.js`, `js/lok.js`, `js/fm.js`: die vier kleineren Spiele, `js/spielkit.js`: gemeinsame Bausteine dafür
 - `js/texte.js`: alle gesprochenen Sätze, `js/stimmen-1.js` und `js/stimmen-2.js`: die Aufnahmen dazu
 - `js/sfx.js`: Geräusche, Musik und Stimmen
 

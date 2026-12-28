@@ -26,6 +26,13 @@ export const SAYF = {
   Q: { start: ['Beejay, fass am besten gar nichts an', 'ich bau eine Fabrik die Fabriken baut die Käse bauen', 'wer die Ziege aufs Band setzt kriegt ein Eis'], duty: ['Beejay ist weg! Alles anfassen!', 'er ist weg hahaha schnell schnell schnell', 'ich drück einfach alle Tasten gleichzeitig'], dutyGoal: ['Beejay wird weinen, wenn er das sieht', 'tatütata Bohrer da', 'ich hab grad 40 Bänder gebaut und ein Brot gegessen', 'was macht dieser Knopf? OH', 'mehr mehr mehr mehr mehr', 'ich weiß nicht was ich baue aber es dampft'], back: ['Beejay, nicht böse sein, ja?', 'ups', 'das war schon so'], prank: ['Beejay, dein Band war hässlich', 'da war ein Band, hab ich aufgegessen', 'hihi Schild'], idle: ['Beejay, ist das eine Fabrik oder ein Unfall?', 'Beejay, dein Ofen steht schief', 'Beejay baut wieder Spaghetti', 'ein Huhn fährt auf dem Band Karussell', 'guck mal ich kann im Kreis laufen', 'ich hab dem Ofen einen Namen gegeben. Günther'], win: ['Beejay, du bist gefeuert', 'ich bin Chef, alle müssen mir Pommes holen'], lose: ['langweilig, ich wollte eh nur Günther'], quick: ['selber Schornstein'] }
 };
 
+// Sprüche in den vier kleineren Spielen
+export const SAYN = {
+  acker: { start: ['Mein Mähdrescher hat Sitzheizung. Deiner hat Sitz.', 'Wer weniger erntet, putzt den Stall.'], duty: ['Er steht im Feld wie eine Vogelscheuche.', 'Danke, dann mäh ich mal deine Hälfte.'], dutyGoal: ['Das war dein Weizen. Jetzt ist es mein Brot.', 'Mein Silo platzt gleich.', 'Ich hör dich schreien. Ist das das Baby?', 'Ernte gut, alles meins.'], back: ['Da ist ja der Bauer. Feld ist leer.', 'Du hast Windel am Lenkrad.'], idle: ['Fahr doch mal geradeaus!', 'Das ist ein Feld, kein Autoscooter.', 'Dein Tank ist so voll wie die Windel.'], win: ['Erntekönig! Verneige dich!'], lose: ['Mein Mähdrescher war im Schongang.'] },
+  stadt: { start: ['Beejay, ich bin jetzt Bürgermeister, sag Sie zu mir', 'in meiner Stadt gibt es gratis Pudding'], duty: ['Beejay ist weg, seine Stadt hupt', 'hör mal, das Konzert aus deiner Stadt'], dutyGoal: ['bei mir fließt es wie Soße', 'deine Leute ziehen alle zu mir', 'ich hab eine Ampel nur für Enten gebaut', 'Stau, Stau, Stau, hihi'], back: ['Beejay, deine Stadt ist jetzt ein Parkplatz'], idle: ['Beejay, bau doch einen Kreisel um den Kreisel', 'ich hab grad die Hauptstraße nach mir benannt', 'rot ist auch nur grün mit Sonnenbrand'], win: ['Bürgermeister der Herzen, das bin ich'], lose: ['ich trete zurück und nehme den Pudding mit'] },
+  lok: { start: ['Beejay, mein Zug hat eine Rutsche', 'nächster Halt: du verlierst'], duty: ['Beejay, dein Zug schläft auf dem Gleis', 'Zugführer auf dem Klo, bitte warten'], dutyGoal: ['ich hab deine Fahrgäste mitgenommen', 'tschu tschu, du Schnecke', 'pünktlich wie ein Pups', 'bei mir gibt es Kekse im Zug'], back: ['Beejay, wir haben fünfzig Minuten auf dich gewartet'], idle: ['ich fahr im Stehen, mit den Füßen', 'die Kuh hat eine Monatskarte', 'bei mir darf jeder mal hupen'], win: ['Lokführer des Jahres, tschu tschu'], lose: ['meine Lok hatte Schluckauf'] },
+  fm: { start: ['Beejay, Lauch null vier wird Meister', 'ich hab meinen Torwart gegen zwei Pizzen getauscht'], duty: ['Beejay, ich trainiere solange dein Team, hihi', 'welcher Knopf verkauft die Ziege?'], dutyGoal: ['ich hab deinen Stürmer ins Tor gestellt', 'dein Team macht jetzt Yoga', 'oh, der war teuer, na egal'], back: ['Beejay, ich hab gar nichts angefasst. Fast nichts'], idle: ['mein Trainer ist eine Topfpflanze und sie macht das super', 'Tabellenführer und immer noch keine Hose an', 'kauf doch das Huhn, das Huhn ist gut'], win: ['Meister! Lauch null vier für immer!'], lose: ['fünfhundert Saisons und dann das'] }
+};
 // Notfälle: Ort im Haus, Überschrift, Isoldes Ruf, mögliche Minispiele
 export const NOT = [
   { id: 'feuer', ort: 'gardine', t: 'DIE GARDINE BRENNT!', s: 'BEEJAY! Das Kind hat die Gardine angezündet!', g: ['loeschen'], k: 'Ich war das nicht!' },
@@ -44,10 +51,28 @@ export const NOT = [
   { id: 'zahn', ort: 'waschbecken', t: 'ZÄHNE SIND GRÜN!', s: 'BEEJAY! Zähne putzen! Die sind schon grün!', g: ['zaehne'], k: 'Ich will aber nicht!' },
   { id: 'huhn', ort: 'stall', t: 'DIE HÜHNER SIND LOS!', s: 'BEEJAY! Das Kind hat den Hühnerstall aufgemacht!', g: ['huhnfang', 'eier'], k: 'Lauft, Hühner! Lauft!' },
   { id: 'zaun', ort: 'zaun', t: 'DER ZAUN IST KAPUTT!', s: 'BEEJAY! Draußen ist der Zaun kaputt! Reparier das!', g: ['naegel'], k: 'Ich wollte nur drüber!' },
+  { id: 'waesche', ort: 'leine', t: 'DIE WÄSCHE MIEFT!', s: 'BEEJAY! Die Wäsche liegt seit gestern in der Maschine!', g: ['waesche'] },
+  { id: 'staub', ort: 'teppich', t: 'KRÜMEL-KATASTROPHE!', s: 'BEEJAY! Hier liegt überall Keks!', g: ['staub'], k: 'Das war das Huhn!' },
+  { id: 'strom', ort: 'sicherung', t: 'STROM WEG!', s: 'BEEJAY! Das Kind hat alle Schalter gedrückt!', g: ['sicherung'], k: 'Ich hab nur geguckt!' },
+  { id: 'rohr', ort: 'waschbecken', t: 'ROHRBRUCH!', s: 'BEEJAY! Das Rohr ist geplatzt!', g: ['rohr'], k: 'Papa, es regnet drinnen!' },
+  { id: 'rad', ort: 'rad', t: 'FAHRRAD PLATT!', s: 'BEEJAY! Das Kinderfahrrad hat einen Platten!', g: ['reifen'], k: 'Papa, pumpen!' },
+  { id: 'regal', ort: 'regal', t: 'DAS REGAL KIPPT!', s: 'BEEJAY! Das Regal hängt schief!', g: ['regal'] },
+  { id: 'pfanne', ort: 'herd', t: 'PFANNKUCHEN BRENNT AN!', s: 'BEEJAY! Die Pfannkuchen verbrennen!', g: ['pfannkuchen'], k: 'Ich will fünf!' },
+  { id: 'muell', ort: 'muelleimer', t: 'DER MÜLL STINKT!', s: 'BEEJAY! Der Müll läuft gleich alleine raus!', g: ['muell'] },
+  { id: 'schuhe', ort: 'haustuer', t: 'SCHUH-CHAOS!', s: 'BEEJAY! Wo ist der zweite Schuh?', g: ['schuhe'], k: 'Ich hab einen an!' },
+  { id: 'gummi', ort: 'kinderbett', t: 'KAUGUMMI IM HAAR!', s: 'BEEJAY! Das Kind hat Kaugummi im Haar!', g: ['kaugummi'], k: 'Der schmeckt noch!' },
+  { id: 'milch', ort: 'tisch', t: 'DURST! SOFORT!', s: 'BEEJAY! Alle haben Durst!', g: ['milch'], k: 'Ich will den blauen Becher!' },
+  { id: 'spinne', ort: 'sofa', t: 'RIESENSPINNE!', s: 'BEEJAY! Da ist eine Spinne! Eine riesige!', g: ['spinne'], k: 'Die heißt Günther!' },
+  { id: 'rasen', ort: 'rasen', t: 'DER RASEN WUCHERT!', s: 'BEEJAY! Im Rasen ist schon wieder ein Huhn verschwunden!', g: ['rasen'] },
+  { id: 'dach', ort: 'sofa', t: 'ES REGNET REIN!', s: 'BEEJAY! Es tropft durchs Dach!', g: ['eimer'], k: 'Ich dusche!' },
+  { id: 'klo', ort: 'klo', t: 'KLO VERSTOPFT!', s: 'BEEJAY! Das Klo ist verstopft!', g: ['klo'], k: 'Teddy wollte baden!' },
+  { id: 'tuer', ort: 'badtuer', t: 'KIND EINGESPERRT!', s: 'BEEJAY! Das Kind hat sich eingeschlossen!', g: ['schluessel'], k: 'Papa! Ich komm nicht raus!' },
+  { id: 'puppe', ort: 'gitterbett', t: 'PUPPE KAPUTT!', s: 'BEEJAY! Die Puppe hat keine Arme mehr!', g: ['puppe'], k: 'Mach sie heil, Papa!' },
+  { id: 'ballon', ort: 'teppich', t: 'DER BALLON FLIEGT WEG!', s: 'BEEJAY! Rette den Ballon!', g: ['ballon'], k: 'Nicht auf den Kaktus!' },
   { id: 'laus', ort: 'kinderbett', t: 'LÄUSE-ALARM!', s: 'BEEJAY! Das Kind hat Läuse!', g: ['laeuse'], k: 'Papa, mein Kopf krabbelt!' }
 ];
 // Kaum fertig, geht es weiter
-export const MORE = ['Und noch was!', 'Halt! Hiergeblieben!', 'Nicht hinsetzen!', 'Wo willst du denn hin?'];
+export const MORE = ['Und noch was!', 'Halt! Hiergeblieben!', 'Nicht hinsetzen!', 'Wo willst du denn hin?', 'Ach, eins noch!', 'Und wenn du schon stehst!', 'Warte! Das war noch nicht alles!', 'Nicht so schnell, mein Freund!'];
 export const HURRY = ['Schneller!', 'Beejay! Lauf!', 'Wo bleibst du denn?', 'Das wird immer schlimmer!'];
 export const LEGO = ['Aua! Lego!', 'Aua! Wer lässt das hier liegen?', 'Aua, mein Fuß!'];
 export const COME = ['Ja, Schatz! Ich komm ja schon!', 'Ja, Schatz! Bin unterwegs!', 'Ja, Schatz! Ich fliege!', 'Ja, Schatz! Nicht schon wieder!', 'Ja, Schatz! Ich hatte gerade den Ball!'];
@@ -59,6 +84,7 @@ export const BJ = ['Boah. Endlich. Alle schlafen.', 'Ich bin so müde. Aber jetz
 // Erzähler
 export const TELL = {
   car: ['Raketenbolzen. Autofußball gegen Roggo. Was soll schon passieren?'], foot: ['Fofel 27. Fußball gegen Dr Queue. Im Tor steht eine Ziege.'], fab: ['Focototo. Eine Fabrik, drei Freunde, kein Plan.'],
+  acker: ['Ackermeister. Tagsüber Bauer, nachts auch.'], stadt: ['Staustadt. Zwei Städte, achtzehn Kreuzungen, keine Geduld.'], lok: ['Lokführer Simulator 2026. Endlich mal pünktlich sein.'], fm: ['Fußballmanager 1998. Saison zweitausendvierhundertachtundneunzig.'],
   start: ['Fünf Minuten Ruhe. Mehr will er gar nicht.', 'Gleich geht es los. Also, gleich schreit jemand.', 'Beejay ist hoch konzentriert. Noch.'],
   done: ['Kinderdienst erledigt. Schnell zurück!', 'Geschafft. Und jetzt rennen!', 'Alle leben noch. Zurück ans Werk!'],
   back: ['Beejay sitzt wieder. Zwanzig Sekunden Ruhe.', 'Das Spiel läuft. Das Baby auch.', 'Er glaubt wirklich, das war die letzte Unterbrechung.', 'Weiter geht es. Bis es nicht mehr weitergeht.', 'Stille. Herrliche Stille. Gleich ist sie vorbei.'],

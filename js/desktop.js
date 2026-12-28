@@ -1,5 +1,5 @@
 // Beejays Schreibtisch: Symbole, Fenster, Startmenü, Taskleiste und ein eigener Mauszeiger
-import { play, tone } from './sfx.js';
+import { play } from './sfx.js';
 const E = (t, c, p, h) => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; p?.append(e); return e; }, { min, max, floor, random } = Math;
 const folder = '<svg viewBox="0 0 64 64"><path fill="#d9961f" d="M5 16q0-5 5-5h15l6 6h23q5 0 5 5v28q0 5-5 5H10q-5 0-5-5z"/><path fill="#f8c74e" d="M5 25h54v25q0 5-5 5H10q-5 0-5-5z"/><path fill="#ffdb7d" d="M5 25h54v3H5z"/></svg>';
 const paper = (c, s) => `<svg viewBox="0 0 64 64"><path fill="#fff" d="M13 4h27l12 12v41q0 3-3 3H13q-3 0-3-3V7q0-3 3-3z"/><path fill="#cfd6de" d="M40 4l12 12H43q-3 0-3-3z"/><path stroke="#9aa5b1" stroke-width="2.5" d="M17 26h28M17 33h28M17 40h28"/><rect x="10" y="45" width="42" height="15" rx="3" fill="${c}"/><text x="31" y="56.500" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="10.500" fill="#fff">${s}</text></svg>`;
@@ -19,15 +19,11 @@ const IC = {
 };
 const hen = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M4 9.500q.200-5 3.600-5 3 0 3.400 3.800 3 2 6 0l3.400-3.300q1 4.500-.800 8.200-1.800 4.800-8 4.800Q4.500 18 4 9.500zM9 18.500h1.600V22H9zm4 0h1.600V22H13zM1.500 10.500 4 9l.200 3z"/><path fill="#ff8a7a" d="M5.500 4.600Q4.500 2 6.300 2.300 7.500.700 8.700 2.300q1.700-.300.900 2.300z"/></svg>';
 const APPS = [
-  ['car', 'Raketenbolzen', 1], ['foot', 'Fofel 27', 1], ['fab', 'Focototo', 1], ['acker', 'Ackermeister'], ['stadt', 'Staustadt'], ['lok', 'Lokführer Simulator 2026'], ['fm', 'Fußballmanager 1998'],
+  ['car', 'Raketenbolzen', 1], ['foot', 'Fofel 27', 1], ['fab', 'Focototo', 1], ['acker', 'Ackermeister', 1], ['stadt', 'Staustadt', 1], ['lok', 'Lokführer Simulator 2026', 1], ['fm', 'Fußballmanager 1998', 1],
   ['pc', 'Dieser PC'], ['ordner', 'Wichtig NEU (2)'], ['pdf', 'Steuer 2019'], ['txt', 'Schlafplan'], ['hof', 'Familie'], ['muell', 'Papierkorb']
 ];
 const li = (a) => a.map(([i, n, s]) => `<div class="fr"><i>${IC[i]}</i><span>${n}</span><small>${s}</small></div>`).join('');
 const WIN = {
-  acker: ['Ackermeister', 440, 260, '<div class="msg"><i>' + IC.acker + '</i><p><b>Ernte erst um fünf Uhr früh.</b><br>Genau wie draußen. Beejay hat es einmal gespielt und musste danach echt melken.</p></div>'],
-  stadt: ['Staustadt', 440, 260, '<div class="msg"><i>' + IC.stadt + '</i><p><b>Stau auf allen 14 Kreiseln.</b><br>84.000 Einwohner warten auf Beejays Rückkehr. Lieber nicht hingucken.</p></div>'],
-  lok: ['Lokführer Simulator 2026', 480, 330, '<div class="lk"><h3>RE 4711 nach Kuhdorf</h3><p class="big"><b data-v="min">50</b> Minuten Verspätung</p><p data-v="grund">Grund: Huhn im Gleis</p><div><button data-do="zu">Türen schließen</button><button data-do="los">Abfahrt</button><button data-do="durch">Durchsage</button></div></div>'],
-  fm: ['Fußballmanager 1998', 560, 400, '<div class="fm"><h3>SV BEEJAY 98 <span>Saison <b data-v="nr">2498</b></span></h3><table><tbody data-v="tab"></tbody></table><p data-v="news">Trainer Beejay ist seit 500 Saisons im Amt. Er ist 531 Jahre alt.</p><footer><button data-do="saison">Nächste Saison</button><button data-do="kauf">Spieler kaufen</button><span>Konto: <b data-v="geld">14</b> DM</span></footer></div>'],
   pdf: ['Steuer 2019.pdf', 420, 330, '<div class="pdf"><h3>Einkommensteuer 2019</h3><p>Name: <u>Beejay</u></p><p>Einkünfte: <u>Eier</u></p><p>Ausgaben: <u>ja</u></p><p class="st">NEIN.</p></div>'],
   txt: ['Schlafplan.txt', 430, 330, '<pre>SCHLAFPLAN (endgültig, Version 9)\n\n19:00  Kinder ins Bett\n19:20  Kinder wieder da\n20:00  Kinder ins Bett\n20:15  Durst\n20:30  Monster unterm Bett\n21:45  Kinder schlafen (Beejay auch)\n22:47  ZOCKEN\n22:48  Isolde ruft</pre>'],
   hof: ['Familie (4)', 400, 420, '<div class="ch"><p><b>Isolde</b>Schlafen sie?</p><p class="me">Ja, tief und fest.</p><p><b>Oma Petra</b>Warum brennt oben noch Licht?</p><p class="me">Ich lüfte.</p><p><b>Isolde</b>Wer hat dem Kind das Feuerzeug gegeben?</p><p class="me">Welches Feuerzeug?</p><p><b>Isolde</b>Beejay. Ich seh, dass du online bist.</p></div>'],
@@ -37,17 +33,6 @@ const WIN = {
 };
 const NOTE = [['hof', 'Isolde', 'Du wolltest doch nur kurz hoch?'], ['hof', 'Familie', 'Oma Petra: Schlafen die Kleinen schön?'], ['web', 'Babyphone', 'Bewegung im Kinderzimmer erkannt.'], ['web', 'Update verfügbar', 'Neustart in 14 Stunden. Oder mitten im Match.'], ['hof', 'Dr Queue', 'Beejay, komm online, du Lauch xddddd'], ['pdf', 'Erinnerung', 'Steuererklärung 2019 ist seit 6 Jahren fällig.']];
 
-// Zwei Fenster kann man wirklich bedienen
-const VER = ['SV Beejay 98', 'FC Matschhose', 'Traktor Kuhdorf', 'Roggo Rangers', 'Lauch 04', 'Eintracht Brei', 'Dynamo Windel', 'Borussia Schnuller'], pk = a => a[random() * a.length | 0];
-const FM = { nr: 2498, geld: 14, titel: 312 }, LOK = { min: 50 };
-const table = () => { const L = VER.map((n, i) => [n, i ? 20 + random() * 50 | 0 : 38 + random() * 42 | 0]).sort((a, b) => b[1] - a[1]); FM.platz = L.findIndex(q => q[0] === VER[0]) + 1; return L.map((q, i) => `<tr${q[0] === VER[0] ? ' class="me"' : ''}><td>${i + 1}.</td><td>${q[0]}</td><td>${q[1]}</td></tr>`).join(''); };
-const DO = {
-  saison(v) { FM.nr++; v('nr', FM.nr); v('tab', table()); const m = FM.platz === 1; if (m) FM.titel++; const g = m ? 9 : FM.platz < 4 ? 3 : 1; FM.geld += g; v('geld', FM.geld); v('news', m ? `MEISTER! Titel Nummer ${FM.titel}. Keiner jubelt mehr.` : pk([`Platz ${FM.platz}. Der Vorstand ist seit 200 Saisons tot und trotzdem unzufrieden.`, `Platz ${FM.platz}. Der Torwart feiert seinen 480. Geburtstag.`, `Platz ${FM.platz}. Isolde fragt, ob du kurz kommen kannst.`, `Platz ${FM.platz}. Die Ziege wurde Torschützenkönig.`])); play.whistle(3); },
-  kauf(v) { if (FM.geld < 5) { v('news', 'Kein Geld. Verkauf doch die Ziege.'); play.squeak(); return; } FM.geld -= 5; v('geld', FM.geld); v('news', pk(['Neu im Team: Opa Heinz, 73, linkes Knie kaputt. 5 DM.', 'Neu im Team: ein Huhn. Rennt viel, trifft nie. 5 DM.', 'Neu im Team: Lauchgesicht, ablösefrei, aber teuer. 5 DM.', 'Neu im Team: Roggos Cousin. Schreibt nur xd. 5 DM.'])); play.pop(); },
-  zu(v) { LOK.min += 4; v('min', LOK.min); v('grund', pk(['Jemand hält die Tür auf.', 'Ein Fahrrad steht in der Tür.', 'Die Tür klemmt. Bitte andere Tür benutzen.'])); play.knock1(); },
-  los(v) { LOK.min += 11; v('min', LOK.min); v('grund', pk(['Grund: Warten auf den Gegenzug.', 'Grund: Signal steht auf Rot.', 'Grund: Beejay wurde vom Führerstand gerufen.', 'Grund: Kuh auf der Strecke.'])); tone(330, .9, 'sawtooth', .12, 320); tone(415, .9, 'sawtooth', .1, 405); },
-  durch(v) { v('grund', pk(['„Wir bitten um Entschuldigung. Also, fast.“', '„Der Zug endet hier. Warum, wissen wir auch nicht.“', '„Das Bordbistro hat heute nur Brei.“'])); play.pad(); }
-};
 export function createDesktop(root, start) {
   root.innerHTML = ''; const wall = E('div', 'wall', root), grid = E('div', 'grid', root), wins = E('div', 'wins', root), band = E('div', 'band', root), menu = E('div', 'ctx', root), sm = E('div', 'sm', root), notes = E('div', 'notes', root), bar = E('div', 'bar', root), cur = E('div', 'cur', root, '<svg viewBox="0 0 24 34"><path fill="#fff" stroke="#111" stroke-width="1.600" stroke-linejoin="round" d="M2 2v24l5.600-5.200 3.700 9 4.300-1.800-3.700-8.800H20z"/></svg>');
   let z = 5, run = {}, on = false, busy = 0, cx = 0, cy = 0, nT = 4, nI = 0;
@@ -55,9 +40,9 @@ export function createDesktop(root, start) {
   const focus = w => { w.style.zIndex = ++z; wins.querySelectorAll('.w').forEach(q => q.classList.toggle('act', q === w)); upd(); };
   const upd = () => bar.querySelectorAll('[data-t]').forEach(b => { const w = run[b.dataset.t]; b.classList.toggle('run', !!w); b.classList.toggle('act', !!w && w.classList.contains('act') && w.style.display !== 'none'); });
   function open(k) {
-    if (busy) return; closeMenus(); if (['car', 'foot', 'fab'].includes(k)) return launch(k); play.click(); if (run[k]) { run[k].style.display = ''; focus(run[k]); return; }
+    if (busy) return; closeMenus(); if (APPS.find(q => q[0] === k)?.[2]) return launch(k); play.click(); if (run[k]) { run[k].style.display = ''; focus(run[k]); return; }
     const [t, w, h, c] = WIN[k], W = root.clientWidth, H = root.clientHeight - 52, e = E('div', 'w', wins, `<header><i>${IC[k]}</i><span>${t}</span><button data-a="min" aria-label="Minimieren"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button><button data-a="max" aria-label="Maximieren"><svg viewBox="0 0 12 12"><path d="M1.500 1.500h9v9h-9z"/></svg></button><button data-a="x" class="x" aria-label="Schließen"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button></header><section>${c}</section>`), n = Object.keys(run).length % 6;
-    e.style.width = min(w, W - 16) + 'px'; e.style.height = min(h, H - 16) + 'px'; e.style.left = max(8, min(W - w - 8, W * .34 + n * 34)) + 'px'; e.style.top = max(8, min(H - h - 8, H * .16 + n * 30)) + 'px'; run[k] = e; if (k === 'fm') e.querySelector('[data-v=tab]').innerHTML = table();
+    e.style.width = min(w, W - 16) + 'px'; e.style.height = min(h, H - 16) + 'px'; e.style.left = max(8, min(W - w - 8, W * .34 + n * 34)) + 'px'; e.style.top = max(8, min(H - h - 8, H * .16 + n * 30)) + 'px'; run[k] = e;
     if (!bar.querySelector(`[data-t=${k}]`)) { const b = E('button', 'tb', mid, IC[k]); b.dataset.t = k; b.dataset.x = 1; b.title = t; } focus(e);
     e.act = a => { if (a === 'x') { e.remove(); delete run[k]; bar.querySelector(`[data-t=${k}][data-x]`)?.remove(); } else if (a === 'min') e.style.display = 'none'; else e.classList.toggle('full'); play.click(); upd(); };
   }
@@ -90,7 +75,7 @@ export function createDesktop(root, start) {
     act(b);
   }
   function act(b) {
-    const w = b.closest('.w'); if (w) { if (b.dataset.do) DO[b.dataset.do]((n, t) => { const q = w.querySelector(`[data-v=${n}]`); if (q) q.innerHTML = t; }); else if (b.dataset.a) w.act(b.dataset.a); return; } if (b.dataset.a === 'start') { play.click(); menu.classList.remove('on'); sm.classList.toggle('on'); return; } if (b.dataset.k) { open(b.dataset.k); return; }
+    const w = b.closest('.w'); if (w) { if (b.dataset.a) w.act(b.dataset.a); return; } if (b.dataset.a === 'start') { play.click(); menu.classList.remove('on'); sm.classList.toggle('on'); return; } if (b.dataset.k) { open(b.dataset.k); return; }
     if (b.dataset.t) { const k = b.dataset.t, r = run[k]; if (r && r.classList.contains('act') && r.style.display !== 'none') r.act('min'); else open(k); return; }
     const c = b.dataset.c; if (c) { closeMenus(); play.click(); if (c === 'sort') { grid.querySelectorAll('.ic').forEach(q => delete q.dataset.mv); place(); } else if (c === 'neu') { grid.style.opacity = 0; setTimeout(() => grid.style.opacity = 1, 120); } else if (c === 'txt') open('txt'); else note('pc', 'Beejays PC', 'Alter: ja. Lüfter: laut. Garantie: nein.'); }
   }
