@@ -90,7 +90,8 @@ function babble(who, text, vol = 1, maxS = 16) {
 }
 // ---------- Echte Aufnahmen ----------
 const VO = {}, buf = {}, RANK = { Isolde: 3, Beejay: 3, Kind: 2, Nachbar: 2, 'Erzähler': 2, Roggo: 1, 'Dr Queue': 1, Klengbert: 1 }, PAN = { Isolde: .3, Nachbar: -.6, Kind: .15 }; let live = [], duck = 1;
-export const voices = () => Promise.all(['./stimmen-1.js', './stimmen-2.js'].map(f => import(f).then(m => Object.assign(VO, m.default)).catch(() => { })));
+// Haus und Kinder zuerst, die Sprüche eines Spiels erst, wenn es gewählt wird
+const geholt = {}; export const voices = (g = 'haus') => geholt[g] ||= import(`./stimmen/${g}.js`).then(m => { Object.assign(VO, m.default); }).catch(() => { delete geholt[g]; });
 const keyOf = (w, t) => w + '|' + t.replace(/( hahaha xd| x[dD]+)+$/, '').replace(/[.]$/, '');
 const off = (v, f = .06) => { v.dead = 1; if (v.g) { v.g.gain.setTargetAtTime(0, ac.currentTime, f / 2); try { v.s.stop(ac.currentTime + f * 3); } catch { } } };
 export const hush = () => { live.forEach(v => off(v)); live = []; setDuck(); };
