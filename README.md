@@ -41,6 +41,7 @@ Danach http://localhost:8000 öffnen. Es gibt keinen Bauschritt. three.js und di
 - `js/fofel.js`, `js/kick.js`: Fofel 27
 - `js/fliess.js`, `js/factory.js`: Focototo
 - `js/acker.js`, `js/stadt.js`, `js/lok.js`, `js/fm.js`, `js/bahn.js`, `js/wow.js`, `js/tau.js`, `js/din.js`, `js/cs.js`, `js/gta.js`: die kleineren Spiele, `js/spielkit.js`: gemeinsame Bausteine dafür
+- `js/gta-welt.js` (Stadt, Licht, Himmel, Bildeffekte), `js/gta-auto.js` (Autos), `js/gta-figur.js` (Figuren) und der Ordner `gta/` (Texturen und Modelle aus Dino VI) gehören zu Grand Theft Acker Online. Grafikstufen Niedrig, Mittel, Hoch, Ultra über den Knopf im Startmenü.
 - `js/texte.js`: alle gesprochenen Sätze, `js/stimmen-1.js` und `js/stimmen-2.js`: die Aufnahmen dazu
 - `js/sfx.js`: Geräusche, Musik und Stimmen
 
