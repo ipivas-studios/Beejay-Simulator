@@ -52,3 +52,9 @@ Die Stimmen sind KI-Stimmen, erzeugt mit Supertonic 3 (Supertone Inc., OpenRAIL-
 `js/schoen.js` ist der gemeinsame Grafikbaukasten (Schatten, Licht, Filmlook), `js/cs-welt.js` das verschneite Büro für Counter-Schlaf.
 
 `js/wow.js` ist der Raid (Bosse, Trupp, Beute), `js/wow-welt.js` die Lavahalle mit Drache, Golem und Rüstungen.
+
+## Blood
+
+Der Hofboden in Stallmist Valley wird in der Programmiersprache Blood gerechnet (`quellen/hof.blood`, gebaut als `js/hof.wasm`). Ohne WASM malt JavaScript dasselbe Bild. Bauen in `quellen/` mit Blood 0.0.26:
+
+`blood build hof.root --target wasm32-unknown-unknown --emit cdylib -o ../js/hof.wasm`

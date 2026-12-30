@@ -1,0 +1,154 @@
+/// Der Boden von Stallmist Valley: rechnet jeden Bildpunkt von Wiese, Wegen, See und Ufer.
+/// Gleiche Regeln wie `boden` in js/tau-bild.js, das einspringt, falls WASM nicht geht.
+///
+/// Farben (farb): 0-4 Gras, 5-8 Wasser, 9-13 Erde, 14-18 Pflaster, 19-21 Ufer, 22 Schaum,
+/// 23-25 Sand, 26 Fuge am Rand, 27 Fuge, 28-35 Blumen (Blatt, Mitte), 36-39 Herbstlaub.
+namespace hof
+
+@inline
+fn u(n: i64) -> u32 { (n & 0xffff_ffff).to_u32() }
+
+/// Zufall aus drei ganzen Zahlen, 0 bis 1.
+@inline
+@overflow(wrap)
+fn streu(x: i64, y: i64, s: i64) -> f64 {
+    let n: u32 = u(x) * 374761393 + u(y) * 668265263 + u(s) * 144665131
+    let v: u32 = (n ^ (n >> 13)) * 1274126177
+    (v ^ (v >> 16)).to_f64() / 4294967296.0
+}
+
+/// Weiches Rauschen.
+@inline
+fn weich(x: f64, y: f64, s: i64) -> f64 {
+    let fx = x.floor()
+    let fy = y.floor()
+    let i = fx.to_i64()
+    let j = fy.to_i64()
+    let p = x - fx
+    let q = y - fy
+    let a = p * p * (3.0 - 2.0 * p)
+    let b = q * q * (3.0 - 2.0 * q)
+    (streu(i, j, s) * (1.0 - a) + streu(i + 1, j, s) * a) * (1.0 - b) + (streu(i, j + 1, s) * (1.0 - a) + streu(i + 1, j + 1, s) * a) * b
+}
+
+@inline
+fn fein(x: f64, y: f64, s: i64) -> f64 {
+    weich(x, y, s) * 0.55 + weich(x * 2.1, y * 2.1, s + 1) * 0.3 + weich(x * 4.3, y * 4.3, s + 2) * 0.15
+}
+
+@inline
+fn klemm(a: f64, von: f64, bis: f64) -> f64 { std.f64.max(von, std.f64.min(bis, a)) }
+
+/// Wie weit im Wasser: über 0 nass, darunter Land.
+fn wasser(xi: i64, yi: i64) -> f64 {
+    let x = xi.to_f64()
+    let y = yi.to_f64()
+    let r = (weich(x * 0.035, y * 0.035, 3) - 0.5) * 26.0
+    let p = (x - 632.0) / 120.0
+    let q = (y - 420.0) / 62.0
+    let a = (1.0 - (p * p + q * q).sqrt()) * 62.0 + r * 0.55
+    if xi <= 700 { return a }
+    let t = klemm((x - 720.0) / 130.0, 0.0, 1.0)
+    std.f64.max(a, 15.0 - (y - (418.0 - t * 40.0)).abs() + r * 0.35)
+}
+
+@inline
+fn stufe(a: f64, von: f64, bis: f64) -> u64 { klemm(a.floor(), von, bis).to_u64() }
+
+/// Büschel: Bit je Punkt im 8x8-Feld.
+@inline
+fn halm(x: i64, y: i64) -> bool {
+    (x == 2 && (y == 3 || y == 4)) || (x == 4 && y >= 3 && y <= 5) || (x == 6 && y == 4) || (x == 3 && y == 5) || (x == 5 && y == 5)
+}
+
+fn punkt(x: i64, y: i64, jahr: i64, pflaster: bool, wege: [f64], nw: u64, see: [f64], b: i64) -> u64 {
+    let fx = x.to_f64()
+    let fy = y.to_f64()
+    let o = ((y + 9) * b + x).to_u64()
+    let z = b.to_u64()
+    let d = see[o]
+    if d > 0.0 {
+        if see[o - 7 * z] <= 0.0 {
+            if see[o - 3 * z] <= 0.0 { return if (x + (y >> 1)) % 5 != 0 { 21 } else { 20 } }
+            return if streu(x >> 1, y, 3) < 0.4 { 19 } else { 20 }
+        }
+        if see[o - 9 * z] <= 0.0 { return 22 }
+        let q = d + (weich(fx * 0.12, fy * 0.2, 7) - 0.5) * 9.0 + ((x + y) & 1).to_f64() * 1.2
+        return if q < 4.0 { 5 } else if q < 11.0 { 6 } else if q < 24.0 { 7 } else { 8 }
+    }
+    let wv = (weich(fx * 0.16, fy * 0.16, 21) - 0.5) * 5.0
+    if d > wv * 0.4 - 5.0 && jahr < 3 {
+        return if streu(x, y, 4) < 0.12 { 23 } else if d > -1.6 { 24 } else { 25 }
+    }
+    let p: f64 = 99.0
+    for i: u64 in 0..nw {
+        let k = i * 5
+        let vx = wege[k + 2] - wege[k]
+        let vy = wege[k + 3] - wege[k + 1]
+        let ax = fx - wege[k]
+        let ay = fy - wege[k + 1]
+        let t = klemm((ax * vx + ay * vy) / (vx * vx + vy * vy), 0.0, 1.0)
+        let ex = ax - vx * t
+        let ey = ay - vy * t
+        p = std.f64.min(p, (ex * ex + ey * ey).sqrt() - wege[k + 4])
+    }
+    p += wv
+    let k = weich(fx * 0.5, fy * 0.5, 31) - 0.5
+    if p < 0.0 {
+        if pflaster {
+            let zy = y / 7
+            let vs = x + (zy & 1) * 5
+            let ix = vs % 10
+            let iy = y % 7
+            if p > -1.6 { return 26 }
+            if ix == 0 || iy == 0 { return 27 }
+            let kante = if iy == 1 || ix == 1 { 1.0 } else if iy == 6 { -1.0 } else { 0.0 }
+            return 14 + stufe(1.4 + streu(vs / 10, zy, 9) * 2.4 + kante, 1.0, 4.0)
+        }
+        if p > -1.4 { return 9 }
+        let h = streu(x >> 1, y >> 1, 12)
+        return if h < 0.035 { 9 } else if h > 0.97 { 13 } else { 9 + stufe(1.6 + (fein(fx * 0.06, fy * 0.09, 14) - 0.5) * 5.0 + k, 1.0, 3.0) }
+    }
+    let n = fein(fx * 0.028, fy * 0.028, 11 + jahr)
+    let cx = x >> 3
+    let yv = y + (cx & 1) * 4
+    let cy = yv >> 3
+    let h = streu(cx, cy, 40 + jahr)
+    let ux = x & 7
+    let uy = yv & 7
+    let st = 2.1 + (n - 0.5) * 5.0 + k * 0.5 + 0.5
+    if h < (if jahr == 3 { 0.06 } else { 0.24 }) {
+        if halm(ux, uy) { return stufe(st - 1.0, 0.0, 4.0) }
+        if (ux == 2 || ux == 4) && uy == 2 { return stufe(st + 1.0, 0.0, 4.0) }
+    }
+    if jahr < 3 && n > 0.52 && h > 0.93 {
+        let f = (streu(cx, cy, 77) * 4.0).to_u64()
+        let q = (ux - 3).abs() + (uy - 3).abs()
+        if jahr < 2 {
+            if q == 1 { return 28 + f * 2 }
+            if q == 0 { return 29 + f * 2 }
+            if ux == 3 && uy > 3 && uy < 6 { return 0 }
+        } else if q < 2 {
+            return 36 + (streu(cx, cy, 78) * 4.0).to_u64()
+        }
+    }
+    stufe(st, 0.0, 4.0)
+}
+
+/// Malt b x h Punkte nach bild. see ist Arbeitsspeicher mit b x (h + 9) Zahlen, wege je 5 Zahlen (von, bis, breite).
+@export("hof_boden")
+pub fn hof_boden(b: u32, h: u32, jahr: u32, pflaster: u32, wege: [f64], farb: [u32], mut see: [f64], mut bild: [u32]) {
+    let bi: i64 = b.to_i64()
+    let hi: i64 = h.to_i64()
+    for y: i64 in 0..hi + 9 {
+        for x: i64 in 0..bi { see[(y * bi + x).to_u64()] = wasser(x, y - 9) }
+    }
+    let nw = wege.len() / 5
+    for y: i64 in 0..hi {
+        for x: i64 in 0..bi { bild[(y * bi + x).to_u64()] = farb[punkt(x, y, jahr.to_i64(), pflaster > 0, wege, nw, see, bi)] }
+    }
+}
+
+/// Einstieg für den Bau: gibt die Farbenzahl zurück, die `farb` haben muss.
+@export("hof_root")
+pub fn root() -> u32 { 40 }

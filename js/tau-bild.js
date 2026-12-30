@@ -26,7 +26,19 @@ export const tafel = (w, h, innen = '#f6dca6') => { const c = canv(w, h), g = c.
 // ---------- Boden ----------
 export const GRAS = [['#3f9340', '#57ab45', '#70c04c', '#8ad055', '#abe069'], ['#2f7f3c', '#45993f', '#5db146', '#7cc64c', '#a3da5c'], ['#965f28', '#b27c30', '#cb983c', '#ddb04c', '#efcc6a'], ['#a4bbdf', '#c0d2ec', '#d9e6f6', '#ebf3fc', '#ffffff']];
 const ERDE = ['#a9763e', '#c08d4e', '#d4a563', '#e4bd7c', '#f0d096'], STEIN = ['#6f6a78', '#8d8794', '#a9a3ad', '#c2bcc2', '#d8d3d4'], WAS = [['#7fd6ea', '#4fb6e2', '#3797d6', '#2c7cc4'], ['#77d8e6', '#45b8dc', '#2f98cf', '#2579bb'], ['#86c9d8', '#569fc4', '#3f82b0', '#33699a'], ['#cfeefa', '#a6dcf2', '#7cc4e6', '#5aa8d6']], BANK = ['#4c2f20', '#6b4428', '#8a5c34'];
-export const boden = (W, H, js, w, wege, pflaster) => { const G = GRAS[js], A = WAS[js], er = js === 3 ? ['#a5836a', '#b99a80', '#cdb39a', '#dfcbb6', '#eee0d0'] : ERDE; return pix(W, H, (x, y) => {
+// Der Boden rechnet in Blood (quellen/hof.blood, gebaut als hof.wasm). Ist das noch nicht da oder geht nicht, malt die JavaScript-Fassung darunter dasselbe Bild.
+const erde = js => js === 3 ? ['#a5836a', '#b99a80', '#cdb39a', '#dfcbb6', '#eee0d0'] : ERDE;
+let HOF = null, HOFP = null;
+export const hofLaden = fetch(new URL('./hof.wasm', import.meta.url)).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => WebAssembly.instantiate(b, {})).then(m => { HOF = m.instance.exports; HOF.__wasm_call_ctors?.(); if (HOF.hof_root() !== 40) HOF = null; }).catch(() => { HOF = null; });
+const bodenBlood = (W, H, js, wege, pflaster) => {
+  const G = [...GRAS[js], ...WAS[js], ...erde(js), ...STEIN, ...BANK, '#e8fbff', '#e9cf94', '#c9a566', '#dcbd7c', '#57505e', '#6d6474', '#ffffff', '#ffd84a', '#ff9ec4', '#fff0a0', '#b99cff', '#ffe27a', '#ffe04a', '#e8862a', '#d8541e', '#e8862a', '#a83a1c', '#f0b030'], hol = n => { const p = HOF.blood_alloc(n, 16) >>> 0; if (!p) throw new Error('Speicher'); return p; };
+  if (!HOFP || HOFP.W !== W || HOFP.H !== H || HOFP.n !== wege.length) HOFP = { n: wege.length, W, H, w: hol(wege.length * 40), f: hol(160), s: hol(W * (H + 9) * 8), b: hol(W * H * 4) };
+  const { w, f, s, b } = HOFP; let m = HOF.memory.buffer; new Float64Array(m, w, wege.length * 5).set(wege.flat()); new Int32Array(m, f, 40).set(G.map(rgb));
+  HOF.hof_boden(W, H, js, pflaster ? 1 : 0, w, wege.length * 5, f, 40, s, W * (H + 9), b, W * H);
+  const c = canv(W, H), d = c.g.createImageData(W, H); d.data.set(new Uint8Array(HOF.memory.buffer, b, W * H * 4)); c.g.putImageData(d, 0, 0); return c;
+};
+export const boden = (W, H, js, w, wege, pflaster, nurJs) => { if (HOF && !nurJs) try { return bodenBlood(W, H, js, wege, pflaster); } catch (e) { HOF = null; } return bodenJs(W, H, js, w, wege, pflaster); };
+const bodenJs = (W, H, js, w, wege, pflaster) => { const G = GRAS[js], A = WAS[js], er = erde(js); return pix(W, H, (x, y) => {
   const d = w(x, y); if (d > 0) { const o = w(x, y - 7); if (o <= 0) { const t = w(x, y - 3) <= 0; return t ? BANK[(x + (y >> 1)) % 5 ? 2 : 1] : hash(x >> 1, y, 3) < .4 ? BANK[0] : BANK[1]; } if (w(x, y - 9) <= 0) return '#e8fbff'; const q = d + (vn(x * .12, y * .2, 7) - .5) * 9 + ((x + y) & 1) * 1.2; return q < 4 ? A[0] : q < 11 ? A[1] : q < 24 ? A[2] : A[3]; }
   const wv = (vn(x * .16, y * .16, 21) - .5) * 5; let p = 99; for (const s of wege) { const [a, b, c, e, r] = s, vx = c - a, vy = e - b, t = max(0, min(1, ((x - a) * vx + (y - b) * vy) / (vx * vx + vy * vy || 1))), q = hypot(x - a - vx * t, y - b - vy * t) - r; if (q < p) p = q; }
   const n = fbm(x * .028, y * .028, 11 + js), k = vn(x * .5, y * .5, 31) - .5;

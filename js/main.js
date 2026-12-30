@@ -31,6 +31,7 @@ const touch = matchMedia('(pointer:coarse)').matches, cap = matchMedia('(prefers
 try { await Promise.race([Promise.all([document.fonts.load('900 40px "Saira Condensed"'), document.fonts.load('600 20px Saira')]), new Promise(r => setTimeout(r, 2500))]); } catch { }
 
 let renderer; try { renderer = new T.WebGLRenderer({ canvas: $('gl'), antialias: !touch, powerPreference: 'high-performance' }); } catch { $('load').textContent = 'Dieser Browser zeigt leider keine 3D-Grafik (WebGL ist aus).'; throw new Error('kein WebGL'); }
+renderer.debug.checkShaderErrors = /pruef/.test(location.hash); // sonst wartet der Browser bei jedem neuen Material auf die Grafikkarte
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const room = createRoom(renderer, touch), CAR = createMatch(renderer, touch), duty = createDuty($('duty'));
 let M = CAR, FB = null, opp = 'Roggo'; let FA = null; const foot = () => M.kind === 'foot', fab = () => M.kind === 'fab', neu = () => !!M.neu;

@@ -1,0 +1,14 @@
+namespace hof
+
+test "Zufall bleibt zwischen 0 und 1 und ist wiederholbar" {
+    for i: i64 in -20..20 {
+        let a = streu(i, i * 3, 7)
+        assert a >= 0.0 && a < 1.0
+        assert a == streu(i, i * 3, 7)
+    }
+}
+
+test "mitten im See ist Wasser, auf dem Hof nicht" {
+    assert wasser(632, 420) > 0.0
+    assert wasser(100, 100) < 0.0
+}
