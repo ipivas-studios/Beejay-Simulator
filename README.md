@@ -17,6 +17,7 @@ Ein 3D-Browserspiel über Beejay, einen müden Vater auf einem Bauernhof, der na
 - **World of Workcraft:** Online-Rollenspiel mit Mana, Zauberzeiten, Beute, Aufträgen, Reittier und Drache, um die Wette mit Roggo
 - **Stallmist Valley:** Pixel-Bauernhof mit Säen, Gießen, Angeln und Geschenken im Dorf, gegen Roggos Hof
 - **Müdinity: Original Schlaf:** Rundenkampf mit Aktionspunkten, Öl, Feuer, Wasser und Blitz, gegen Dr Queues Truppe
+- **Counter-Schlaf: Office:** Ego-Shooter in Runden: im Büro campen, billige MG mit 200 Schuss, gegen Roggos Einheit
 
 Alle rund 20 Sekunden wird Beejay vom PC gerissen: durchs Haus rennen, E drücken, ein schnelles Minispiel schaffen, zurück an den PC. Währenddessen spielen die anderen weiter.
 
@@ -38,7 +39,7 @@ Danach http://localhost:8000 öffnen. Es gibt keinen Bauschritt. three.js und di
 - `js/match.js`, `js/phys.js`, `js/ai.js`: Raketenbolzen
 - `js/fofel.js`, `js/kick.js`: Fofel 27
 - `js/fliess.js`, `js/factory.js`: Focototo
-- `js/acker.js`, `js/stadt.js`, `js/lok.js`, `js/fm.js`, `js/bahn.js`, `js/wow.js`, `js/tau.js`, `js/din.js`: die kleineren Spiele, `js/spielkit.js`: gemeinsame Bausteine dafür
+- `js/acker.js`, `js/stadt.js`, `js/lok.js`, `js/fm.js`, `js/bahn.js`, `js/wow.js`, `js/tau.js`, `js/din.js`, `js/cs.js`: die kleineren Spiele, `js/spielkit.js`: gemeinsame Bausteine dafür
 - `js/texte.js`: alle gesprochenen Sätze, `js/stimmen-1.js` und `js/stimmen-2.js`: die Aufnahmen dazu
 - `js/sfx.js`: Geräusche, Musik und Stimmen
 
