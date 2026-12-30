@@ -77,7 +77,7 @@ export const play = {
 export const music = on => { musicOn = on; if (ac) mus.gain.setTargetAtTime(on ? .8 * duck : 0, ac.currentTime, .05); };
 
 // ---------- Stimmen: Gebrabbel aus Vokalformanten, jede Figur klingt anders ----------
-const WHO = { Isolde: [235, 1.12, 1], Beejay: [118, .95, .95], 'Kind': [370, 1.35, 1.1], Nachbar: [128, .9, 1.25], Roggo: [150, 1, .7], 'Dr Queue': [185, 1.05, .7] }, VOW = { a: [800, 1250], e: [500, 1900], i: [310, 2250], o: [480, 850], u: [330, 750], ä: [650, 1750], ö: [450, 1500], ü: [310, 1700] };
+const WHO = { Isolde: [235, 1.12, 1], Beejay: [118, .95, .95], 'Kind': [370, 1.35, 1.1], Nachbar: [128, .9, 1.25], Roggo: [150, 1, .7], 'Dr Queue': [185, 1.05, .7], Klengbert: [105, .92, .7] }, VOW = { a: [800, 1250], e: [500, 1900], i: [310, 2250], o: [480, 850], u: [330, 750], ä: [650, 1750], ö: [450, 1500], ü: [310, 1700] };
 function babble(who, text, vol = 1, maxS = 16) {
   if (!ac || !text || !WHO[who]) return; const [f0, fk, v0] = WHO[who] || WHO.Beejay, loud = /[A-ZÄÖÜ]{4}/.test(text) || who === 'Nachbar', syl = (text.toLowerCase().match(/[^aeiouäöü]*[aeiouäöü]+/g) || []).slice(0, maxS), t0 = ac.currentTime + .03, d = loud ? .125 : .115, q = /\?/.test(text); let t = t0;
   syl.forEach((s, i) => {
@@ -89,7 +89,7 @@ function babble(who, text, vol = 1, maxS = 16) {
   });
 }
 // ---------- Echte Aufnahmen ----------
-const VO = {}, buf = {}, RANK = { Isolde: 3, Beejay: 3, Kind: 2, Nachbar: 2, 'Erzähler': 2, Roggo: 1, 'Dr Queue': 1 }, PAN = { Isolde: .3, Nachbar: -.6, Kind: .15 }; let live = [], duck = 1;
+const VO = {}, buf = {}, RANK = { Isolde: 3, Beejay: 3, Kind: 2, Nachbar: 2, 'Erzähler': 2, Roggo: 1, 'Dr Queue': 1, Klengbert: 1 }, PAN = { Isolde: .3, Nachbar: -.6, Kind: .15 }; let live = [], duck = 1;
 export const voices = () => Promise.all(['./stimmen-1.js', './stimmen-2.js'].map(f => import(f).then(m => Object.assign(VO, m.default)).catch(() => { })));
 const keyOf = (w, t) => w + '|' + t.replace(/( hahaha xd| x[dD]+)+$/, '').replace(/[.]$/, '');
 const off = (v, f = .06) => { v.dead = 1; if (v.g) { v.g.gain.setTargetAtTime(0, ac.currentTime, f / 2); try { v.s.stop(ac.currentTime + f * 3); } catch { } } };
@@ -122,6 +122,7 @@ const SONG = {
   bahn: { bpm: 132, b: [48, 0, 55, 0, 48, 0, 55, 0, 53, 0, 60, 0, 43, 0, 55, 0], c: [[64, 67, 72], [65, 69, 71]], l: [84, 0, 83, 84, 0, 79, 0, 76, 81, 0, 79, 77, 0, 74, 71, 0], k: 'x...x...x...x...', s: '..x...x...x...x.', h: '................', lt: 'square', v: .5 },
   wow: { bpm: 88, b: [38, 0, 0, 0, 45, 0, 0, 0, 36, 0, 0, 0, 43, 0, 45, 0], c: [[62, 65, 69], [60, 64, 67]], l: [74, 0, 0, 77, 76, 0, 74, 0, 72, 0, 0, 74, 69, 0, 0, 0], k: 'x.....x.x.......', s: '........x.....x.', h: '....x.......x...', lt: 'triangle', v: .8 },
   tau: { bpm: 92, b: [41, 0, 0, 48, 0, 0, 45, 0, 46, 0, 0, 41, 0, 0, 48, 0], c: [[65, 69, 72], [58, 62, 65]], l: [81, 0, 84, 0, 0, 79, 77, 0, 74, 0, 77, 0, 0, 72, 0, 0], k: 'x.......x.......', s: '................', h: 'x...x...x...x...', lt: 'sine', v: .8 },
+  gta: { bpm: 94, b: [38, 0, 0, 38, 0, 0, 41, 0, 36, 0, 0, 36, 0, 34, 0, 0], c: [[62, 65, 69, 72], [60, 64, 67, 70]], l: [0, 0, 81, 0, 79, 0, 77, 0, 0, 0, 74, 0, 0, 72, 0, 0], k: 'x..x....x.x.....', s: '....x.......x...', h: 'x.xxx.xxx.xxx.xx', lt: 'sawtooth', v: .8 },
   cs: { bpm: 100, b: [33, 0, 0, 0, 0, 0, 33, 0, 33, 0, 0, 0, 0, 0, 36, 0], c: [[57, 60, 64], [57, 60, 63]], l: [0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0], k: 'x.....x.x.......', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', lt: 'sine', v: .55 },
   din: { bpm: 80, b: [38, 0, 0, 45, 0, 0, 38, 0, 34, 0, 0, 41, 0, 0, 36, 0], c: [[62, 65, 69], [58, 62, 65]], l: [81, 0, 0, 77, 0, 79, 0, 0, 74, 0, 77, 0, 76, 0, 72, 0], k: 'x.......x..x....', s: '........x.......', h: '..x...x...x...x.', lt: 'triangle', v: .8 },
   fab: { bpm: 96, b: [38, 0, 38, 0, 0, 38, 0, 41, 36, 0, 36, 0, 0, 36, 0, 33], c: [[62, 65, 69], [60, 64, 67]], l: [74, 0, 0, 77, 0, 0, 81, 0, 79, 0, 0, 76, 0, 0, 72, 0], k: 'x.....x.x.......', s: '....x.......x...', h: 'x..x..x.x..x..x.', lt: 'triangle', v: .85, clank: 1 },
