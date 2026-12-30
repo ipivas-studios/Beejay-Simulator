@@ -46,3 +46,5 @@ Danach http://localhost:8000 öffnen. Es gibt keinen Bauschritt. three.js und di
 - `js/sfx.js`: Geräusche, Musik und Stimmen
 
 Die Stimmen sind KI-Stimmen, erzeugt mit Supertonic 3 (Supertone Inc., OpenRAIL-M).
+
+`js/tau-bild.js` malt die komplette Pixelkunst für Stallmist Valley beim Start selbst, `js/tau.js` ist der gemeinsame Hof mit Roggo.
