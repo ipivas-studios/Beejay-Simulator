@@ -50,3 +50,5 @@ Die Stimmen sind KI-Stimmen, erzeugt mit Supertonic 3 (Supertone Inc., OpenRAIL-
 `js/tau-bild.js` malt die komplette Pixelkunst für Stallmist Valley beim Start selbst, `js/tau.js` ist der gemeinsame Hof mit Roggo.
 
 `js/schoen.js` ist der gemeinsame Grafikbaukasten (Schatten, Licht, Filmlook), `js/cs-welt.js` das verschneite Büro für Counter-Schlaf.
+
+`js/wow.js` ist der Raid (Bosse, Trupp, Beute), `js/wow-welt.js` die Lavahalle mit Drache, Golem und Rüstungen.
